@@ -1,0 +1,810 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StrengthSpotter - Discover your character strengths and apply them in study and work." />
+  <title>StrengthSpotter | Discover Your Strengths</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Mobile overlay -->
+  <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- App Shell -->
+  <div class="app-shell" id="appShell">
+    <!-- Sidebar / Nav -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand" role="button" tabindex="0" onclick="App.navigate('welcome')" aria-label="Go to welcome">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8B5CF6"/>
+                <stop offset="100%" stop-color="#3B82F6"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="30" fill="url(#lg1)" opacity="0.18"/>
+            <circle cx="32" cy="32" r="30" stroke="url(#lg1)" stroke-width="2.5"/>
+            <path d="M32 16l3.5 7.2 8 .9-5.9 5.5 1.6 7.9L32 33.4l-7.2 4.1 1.6-7.9-5.9-5.5 8-.9L32 16z" fill="url(#lg1)"/>
+            <path d="M20 44c0-6.6 5.4-10 12-10s12 3.4 12 10" stroke="url(#lg1)" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="23" cy="28" r="2" fill="#8B5CF6"/>
+            <circle cx="41" cy="28" r="2" fill="#3B82F6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Strength<span>Spotter</span></div>
+          <div class="brand-tag">Positive Psychology</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="mainNav" aria-label="Main navigation">
+        <div class="nav-section-label">Main</div>
+        <button class="nav-link" data-page="welcome" onclick="App.navigate('welcome')"><span class="nav-icon">⌂</span><span>Welcome</span></button>
+        <button class="nav-link auth-only" data-page="dashboard" onclick="App.navigate('dashboard')"><span class="nav-icon">◈</span><span>Dashboard</span></button>
+        <button class="nav-link auth-only" data-page="quiz" onclick="App.navigate('quiz')"><span class="nav-icon">✦</span><span>Strength Quiz</span></button>
+        <button class="nav-link auth-only" data-page="results" onclick="App.navigate('results')"><span class="nav-icon">★</span><span>My Results</span></button>
+        <button class="nav-link" data-page="strengths" onclick="App.navigate('strengths')"><span class="nav-icon">❖</span><span>All Strengths</span></button>
+
+        <div class="nav-section-label">Daily Practice</div>
+        <button class="nav-link auth-only" data-page="daily" onclick="App.navigate('daily')"><span class="nav-icon">☀</span><span>Daily Activities</span></button>
+        <button class="nav-link auth-only" data-page="progress" onclick="App.navigate('progress')"><span class="nav-icon">↗</span><span>Progress</span></button>
+        <button class="nav-link auth-only" data-page="reflection" onclick="App.navigate('reflection')"><span class="nav-icon">✎</span><span>Weekly Reflection</span></button>
+
+        <div class="nav-section-label">Account & Info</div>
+        <button class="nav-link auth-only" data-page="profile" onclick="App.navigate('profile')"><span class="nav-icon">●</span><span>Profile</span></button>
+        <button class="nav-link" data-page="about" onclick="App.navigate('about')"><span class="nav-icon">ⓘ</span><span>About</span></button>
+        <button class="nav-link" data-page="help" onclick="App.navigate('help')"><span class="nav-icon">?</span><span>Help</span></button>
+        <button class="nav-link" data-page="contact" onclick="App.navigate('contact')"><span class="nav-icon">✉</span><span>Contact & Feedback</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="sidebarUser" class="sidebar-user hidden">
+          <div class="avatar" id="sidebarAvatar">U</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebarUserName">User</div>
+            <div class="sidebar-user-email" id="sidebarUserEmail">user@email.com</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-full auth-only" id="logoutBtn" onclick="App.logout()">Log out</button>
+        <button class="btn btn-primary btn-full guest-only" id="sidebarLoginBtn" onclick="App.navigate('auth')">Sign in / Register</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" onclick="App.toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-title-wrap">
+          <div class="topbar-eyebrow">StrengthSpotter</div>
+          <h1 class="topbar-title" id="topbarTitle">Welcome</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="topbar-date" id="topbarDate"></div>
+          <button class="btn btn-small btn-primary guest-only" onclick="App.navigate('auth')">Get started</button>
+          <div class="avatar avatar-sm auth-only" id="topbarAvatar" onclick="App.navigate('profile')" title="Profile">U</div>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+
+        <!-- ==================== WELCOME ==================== -->
+        <section class="page active" id="page-welcome">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">Mental Well-being & Positive Psychology</p>
+              <h2 class="hero-title">Discover the strengths that make you <span class="gradient-text">you</span>.</h2>
+              <p class="hero-lead">StrengthSpotter helps you identify your top character strengths through a science-inspired quiz and turn them into daily actions for study, work, and life.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" onclick="App.handleGetStarted()">Take the Strength Quiz</button>
+                <button class="btn btn-secondary" onclick="App.navigate('about')">Learn more</button>
+              </div>
+              <div class="hero-stats">
+                <div class="stat"><div class="stat-num">24</div><div class="stat-label">Character strengths</div></div>
+                <div class="stat"><div class="stat-num">5</div><div class="stat-label">Top strengths revealed</div></div>
+                <div class="stat"><div class="stat-num">Daily</div><div class="stat-label">Personalized practice</div></div>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="hero-card">
+                <div class="hero-card-glow"></div>
+                <div class="hero-logo-large" aria-hidden="true">
+                  <svg viewBox="0 0 120 120" width="140" height="140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#A78BFA"/>
+                        <stop offset="100%" stop-color="#60A5FA"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="56" fill="url(#lg2)" opacity="0.12"/>
+                    <circle cx="60" cy="60" r="56" stroke="url(#lg2)" stroke-width="2"/>
+                    <circle cx="60" cy="60" r="42" stroke="url(#lg2)" stroke-width="1.5" opacity="0.5"/>
+                    <path d="M60 28l6.5 13.2 14.5 1.7-10.7 10 2.9 14.4L60 60.2 46.8 67.3l2.9-14.4L39 44.9l14.5-1.7L60 28z" fill="url(#lg2)"/>
+                    <path d="M38 82c0-12 9.8-18 22-18s22 6 22 18" stroke="url(#lg2)" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="43" cy="50" r="3.5" fill="#A78BFA"/>
+                    <circle cx="77" cy="50" r="3.5" fill="#60A5FA"/>
+                    <path d="M60 78v10M50 88h20" stroke="url(#lg2)" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h3 class="hero-card-title">StrengthSpotter</h3>
+                <p class="hero-card-sub">Spot your strengths. Shape your future.</p>
+                <div class="hero-card-pills">
+                  <span class="pill">Self-awareness</span>
+                  <span class="pill pill-blue">Confidence</span>
+                  <span class="pill">Growth</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">How it works</p>
+                <h3 class="section-title">Three simple steps to grow</h3>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="feature-card">
+                <div class="feature-icon purple">1</div>
+                <h4>Take the quiz</h4>
+                <p>Answer thoughtful, real-life questions to uncover the character strengths you naturally use most.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon blue">2</div>
+                <h4>Discover your Top 5</h4>
+                <p>Get your personalized Top 5 strengths with clear descriptions and practical meaning.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon purple">3</div>
+                <h4>Apply them daily</h4>
+                <p>Use daily study/work activities, reflections, and tips to build confidence and wellbeing.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block cta-banner">
+            <div>
+              <h3>Ready to spot your strengths?</h3>
+              <p>Create a free account to save your results, track progress, and get daily strength prompts.</p>
+            </div>
+            <button class="btn btn-primary" onclick="App.handleGetStarted()">Start now</button>
+          </div>
+        </section>
+        <!-- ==================== AUTH ==================== -->
+        <section class="page" id="page-auth">
+          <div class="auth-wrap">
+            <div class="auth-card">
+              <div class="auth-brand">
+                <div class="brand-mark small" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#3B82F6"/></linearGradient></defs>
+                    <circle cx="32" cy="32" r="30" fill="url(#lg3)" opacity="0.18"/><circle cx="32" cy="32" r="30" stroke="url(#lg3)" stroke-width="2.5"/>
+                    <path d="M32 16l3.5 7.2 8 .9-5.9 5.5 1.6 7.9L32 33.4l-7.2 4.1 1.6-7.9-5.9-5.5 8-.9L32 16z" fill="url(#lg3)"/>
+                  </svg>
+                </div>
+                <span class="brand-name">Strength<span>Spotter</span></span>
+              </div>
+              <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin" onclick="App.switchAuthTab('login')">Sign in</button>
+                <button class="auth-tab" id="tabRegister" onclick="App.switchAuthTab('register')">Create account</button>
+              </div>
+
+              <form id="loginForm" class="auth-form" onsubmit="App.login(event)" novalidate>
+                <h2>Welcome back</h2>
+                <p class="muted">Sign in to continue your strengths journey.</p>
+                <label class="field">
+                  <span>Email address</span>
+                  <input type="email" id="loginEmail" autocomplete="email" placeholder="you@example.com" required />
+                </label>
+                <label class="field">
+                  <span>Password</span>
+                  <div class="input-password">
+                    <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter your password" required />
+                    <button type="button" class="toggle-pass" onclick="App.togglePassword('loginPassword', this)" aria-label="Show password">Show</button>
+                  </div>
+                </label>
+                <div id="loginError" class="form-error" role="alert" aria-live="polite"></div>
+                <button type="submit" class="btn btn-primary btn-full">Sign in</button>
+                <p class="form-foot">New here? <button type="button" class="link-btn" onclick="App.switchAuthTab('register')">Create an account</button></p>
+              </form>
+
+              <form id="registerForm" class="auth-form hidden" onsubmit="App.register(event)" novalidate>
+                <h2>Create your account</h2>
+                <p class="muted">Save your quiz results and track your growth.</p>
+                <label class="field">
+                  <span>Full name</span>
+                  <input type="text" id="regName" autocomplete="name" placeholder="Your name" required />
+                </label>
+                <label class="field">
+                  <span>Email address</span>
+                  <input type="email" id="regEmail" autocomplete="email" placeholder="you@example.com" required />
+                </label>
+                <label class="field">
+                  <span>Password</span>
+                  <div class="input-password">
+                    <input type="password" id="regPassword" autocomplete="new-password" placeholder="At least 8 characters" required />
+                    <button type="button" class="toggle-pass" onclick="App.togglePassword('regPassword', this)" aria-label="Show password">Show</button>
+                  </div>
+                  <small class="field-hint">Use 8+ characters with a letter and a number.</small>
+                </label>
+                <label class="field">
+                  <span>Confirm password</span>
+                  <div class="input-password">
+                    <input type="password" id="regConfirm" autocomplete="new-password" placeholder="Re-enter password" required />
+                    <button type="button" class="toggle-pass" onclick="App.togglePassword('regConfirm', this)" aria-label="Show password">Show</button>
+                  </div>
+                </label>
+                <div id="registerError" class="form-error" role="alert" aria-live="polite"></div>
+                <button type="submit" class="btn btn-primary btn-full">Create account</button>
+                <p class="form-foot">Already have an account? <button type="button" class="link-btn" onclick="App.switchAuthTab('login')">Sign in</button></p>
+              </form>
+            </div>
+            <div class="auth-side">
+              <p class="eyebrow">Why StrengthSpotter?</p>
+              <h3>Build wellbeing through what you already do well.</h3>
+              <ul class="check-list">
+                <li><span class="check">✓</span> Discover your Top 5 character strengths</li>
+                <li><span class="check">✓</span> Get daily study and work activities</li>
+                <li><span class="check">✓</span> Track progress with charts and reflections</li>
+                <li><span class="check">✓</span> Save your results securely on this device</li>
+              </ul>
+              <div class="auth-side-note">
+                <strong>Privacy note:</strong> Your account and progress are stored locally in your browser (localStorage) on this device.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== DASHBOARD ==================== -->
+        <section class="page" id="page-dashboard">
+          <div class="page-header">
+            <div>
+              <p class="eyebrow">Personal Dashboard</p>
+              <h2 class="page-title">Hello, <span id="dashName" class="gradient-text">Friend</span> 👋</h2>
+              <p class="muted" id="dashSubtitle">Here's your strengths journey at a glance.</p>
+            </div>
+            <button class="btn btn-primary" onclick="App.navigate('quiz')">Take / Retake Quiz</button>
+          </div>
+
+          <div class="grid-4 stats-grid">
+            <div class="stat-card">
+              <div class="stat-card-label">Top Strength</div>
+              <div class="stat-card-value" id="dashTopStrength">—</div>
+              <div class="stat-card-note" id="dashTopStrengthNote">Take the quiz to discover</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Quizzes Taken</div>
+              <div class="stat-card-value" id="dashQuizCount">0</div>
+              <div class="stat-card-note">Assessment completions</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Activities Done</div>
+              <div class="stat-card-value" id="dashActivitiesDone">0</div>
+              <div class="stat-card-note">Study & work actions</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Reflection Streak</div>
+              <div class="stat-card-value" id="dashStreak">0</div>
+              <div class="stat-card-note">Weekly reflections</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Your Top 5 Strengths</h3>
+                <button class="link-btn" onclick="App.navigate('results')">View details</button>
+              </div>
+              <div id="dashTop5" class="top5-list">
+                <div class="empty-state small">
+                  <p>No results yet.</p>
+                  <button class="btn btn-small btn-primary" onclick="App.navigate('quiz')">Take the quiz</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Today's Strength Prompt</h3>
+                <span class="badge" id="dashPromptStrength">Daily</span>
+              </div>
+              <div class="prompt-box">
+                <div class="prompt-icon">☀</div>
+                <p id="dashPromptText" class="prompt-text">Loading your daily prompt...</p>
+                <button class="btn btn-small btn-secondary" onclick="App.refreshDailyPrompt()">New prompt</button>
+              </div>
+              <div class="tip-box">
+                <strong>Positive psychology tip:</strong>
+                <p id="dashTipText">Loading tip...</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Today's Activities</h3>
+                <button class="link-btn" onclick="App.navigate('daily')">See all</button>
+              </div>
+              <div id="dashActivities" class="activity-list"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Progress Overview</h3>
+                <button class="link-btn" onclick="App.navigate('progress')">Full progress</button>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="dashChart" width="520" height="260" aria-label="Strength scores chart" role="img"></canvas>
+              </div>
+              <p class="muted small center" id="dashChartNote">Complete the quiz to see your strengths chart.</p>
+            </div>
+          </div>
+        </section>
+        <!-- ==================== QUIZ ==================== -->
+        <section class="page" id="page-quiz">
+          <div class="page-header">
+            <div>
+              <p class="eyebrow">Character Strength Assessment</p>
+              <h2 class="page-title">Discover your top strengths</h2>
+              <p class="muted">Answer honestly — there are no right or wrong answers. Choose the option that feels most like you.</p>
+            </div>
+            <button class="btn btn-ghost" onclick="App.confirmRestartQuiz()">Restart quiz</button>
+          </div>
+
+          <div class="quiz-layout">
+            <div class="panel quiz-panel">
+              <div class="quiz-progress-row">
+                <div>
+                  <div class="quiz-progress-label">Question <span id="quizCurrent">1</span> of <span id="quizTotal">20</span></div>
+                  <div class="progress-track"><div class="progress-fill" id="quizProgressBar" style="width:5%"></div></div>
+                </div>
+                <div class="quiz-percent" id="quizPercent">0%</div>
+              </div>
+
+              <div id="quizBody" class="quiz-body">
+                <!-- injected by JS -->
+              </div>
+
+              <div class="quiz-actions">
+                <button class="btn btn-secondary" id="quizPrevBtn" onclick="App.quizPrev()">Back</button>
+                <button class="btn btn-primary" id="quizNextBtn" onclick="App.quizNext()">Next</button>
+              </div>
+            </div>
+
+            <div class="panel quiz-side">
+              <h3>Tips for best results</h3>
+              <ul class="check-list compact">
+                <li><span class="check">✓</span> Go with your first instinct.</li>
+                <li><span class="check">✓</span> Think about what you <em>naturally</em> do.</li>
+                <li><span class="check">✓</span> Answer based on real life, not ideals.</li>
+                <li><span class="check">✓</span> You can restart anytime.</li>
+              </ul>
+              <div class="quiz-mini-map" id="quizMiniMap"></div>
+              <div class="tip-box soft">
+                <strong>What you'll get:</strong>
+                <p>Your Top 5 character strengths, scores across 24 strengths, and personalized activities.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== RESULTS ==================== -->
+        <section class="page" id="page-results">
+          <div class="page-header">
+            <div>
+              <p class="eyebrow">Your Strength Profile</p>
+              <h2 class="page-title">Your Top 5 Character Strengths</h2>
+              <p class="muted" id="resultsSubtitle">Based on your latest quiz assessment.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary" onclick="App.confirmRestartQuiz()">Restart quiz</button>
+              <button class="btn btn-primary" onclick="App.navigate('daily')">Apply my strengths</button>
+            </div>
+          </div>
+
+          <div id="resultsEmpty" class="empty-state panel">
+            <div class="empty-icon">★</div>
+            <h3>No quiz results yet</h3>
+            <p>Take the character strengths quiz to discover your Top 5 strengths and personalized insights.</p>
+            <button class="btn btn-primary" onclick="App.navigate('quiz')">Take the quiz</button>
+          </div>
+
+          <div id="resultsContent" class="hidden">
+            <div class="top5-cards" id="top5Cards"></div>
+
+            <div class="grid-2">
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Strength score breakdown</h3>
+                  <span class="muted small">All 24 strengths</span>
+                </div>
+                <div class="chart-wrap">
+                  <canvas id="resultsChart" width="700" height="340" aria-label="All strengths chart" role="img"></canvas>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>What this means for you</h3>
+                </div>
+                <div id="resultsInsights" class="insights"></div>
+                <div class="panel-divider"></div>
+                <h4 class="subheading">Strength development suggestions</h4>
+                <div id="resultsSuggestions" class="suggestions-list"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Saved quiz history</h3>
+                <span class="muted small">Your recent assessments</span>
+              </div>
+              <div id="quizHistory" class="history-list"></div>
+            </div>
+          </div>
+        </section>
+        <!-- ==================== ALL STRENGTHS ==================== -->
+        <section class="page" id="page-strengths">
+          <div class="page-header">
+            <div>
+              <p class="eyebrow">Character Strengths Library</p>
+              <h2 class="page-title">The 24 Character Strengths</h2>
+              <p class="muted">Explore each strength — what it means, why it matters, and how to use it.</p>
+            </div>
+            <div class="search-wrap">
+              <input type="text" id="strengthSearch" class="search-input" placeholder="Search strengths..." oninput="App.renderStrengthsLibrary()" />
+            </div>
+          </div>
+          <div class="filter-row" id="strengthFilters">
+            <button class="filter-chip active" data-filter="all" onclick="App.filterStrengths('all', this)">All</button>
+            <button class="filter-chip" data-filter="Wisdom" onclick="App.filterStrengths('Wisdom', this)">Wisdom</button>
+            <button class="filter-chip" data-filter="Courage" onclick="App.filterStrengths('Courage', this)">Courage</button>
+            <button class="filter-chip" data-filter="Humanity" onclick="App.filterStrengths('Humanity', this)">Humanity</button>
+            <button class="filter-chip" data-filter="Justice" onclick="App.filterStrengths('Justice', this)">Justice</button>
+            <button class="filter-chip" data-filter="Temperance" onclick="App.filterStrengths('Temperance', this)">Temperance</button>
+            <button class="filter-chip" data-filter="Transcendence" onclick="App.filterStrengths('Transcendence', this)">Transcendence</button>
+          </div>
+          <div class="grid-3" id="strengthsGrid"></div>
+        </section>
+
+        <!-- ==================== DAILY ACTIVITIES ==================== -->
+        <section class="page" id="page-daily">
+          <div class="page-header">
+            <div>
+              <p class="eyebrow">Daily Practice</p>
+              <h2 class="page-title">Daily Strength Activities</h2>
+              <p class="muted">Small actions build strong habits. Complete activities to grow your strengths.</p>
+            </div>
+            <div class="goal-badge">
+              <span>Today's goal:</span>
+              <strong id="dailyGoalLabel">0 / 3</strong>
+            </div>
+          </div>
+
+          <div class="panel prompt-banner">
+            <div>
+              <p class="eyebrow">Today's motivational prompt</p>
+              <h3 id="dailyPromptTitle">Use your strength today</h3>
+              <p id="dailyPromptText" class="muted">Loading...</p>
+            </div>
+            <button class="btn btn-secondary" onclick="App.refreshDailyPrompt()">Refresh prompt</button>
+          </div>
+
+          <div class="tabs">
+            <button class="tab active" id="tabStudy" onclick="App.switchActivityTab('study')">Study activities</button>
+            <button class="tab" id="tabWork" onclick="App.switchActivityTab('work')">Work activities</button>
+          </div>
+
+          <div id="studyActivities" class="grid-2 activity-cards"></div>
+          <div id="workActivities" class="grid-2 activity-cards hidden"></div>
+        </section>
+
+        <!-- ==================== PROGRESS ==================== -->
+        <section class="page" id="page-progress">
+          <div class="page-header">
+            <div>
+              <p class="eyebrow">Progress & Statistics</p>
+              <h2 class="page-title">Your growth over time</h2>
+              <p class="muted">Track your quiz results, activities, and weekly achievements.</p>
+            </div>
+          </div>
+
+          <div class="grid-4 stats-grid">
+            <div class="stat-card"><div class="stat-card-label">Total Quizzes</div><div class="stat-card-value" id="progQuizzes">0</div><div class="stat-card-note">Assessments completed</div></div>
+            <div class="stat-card"><div class="stat-card-label">Activities Completed</div><div class="stat-card-value" id="progActivities">0</div><div class="stat-card-note">Study + work actions</div></div>
+            <div class="stat-card"><div class="stat-card-label">Reflections</div><div class="stat-card-value" id="progReflections">0</div><div class="stat-card-note">Weekly check-ins</div></div>
+            <div class="stat-card"><div class="stat-card-label">Active Days</div><div class="stat-card-value" id="progDays">0</div><div class="stat-card-note">Days you showed up</div></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header"><h3>Top strengths chart</h3><span class="muted small">Latest quiz</span></div>
+              <div class="chart-wrap"><canvas id="progressChart" width="700" height="340"></canvas></div>
+              <p class="muted small center" id="progressChartNote"></p>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h3>Activity completion (last 7 days)</h3></div>
+              <div class="chart-wrap"><canvas id="weeklyChart" width="700" height="340"></canvas></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Weekly achievement summary</h3>
+              <span class="badge" id="weekRangeLabel">This week</span>
+            </div>
+            <div id="weeklySummary" class="weekly-summary"></div>
+          </div>
+        </section>
+
+        <!-- ==================== REFLECTION ==================== -->
+        <section class="page" id="page-reflection">
+          <div class="page-header">
+            <div>
+              <p class="eyebrow">Weekly Reflection</p>
+              <h2 class="page-title">Reflect and grow</h2>
+              <p class="muted">Reflection turns experience into growth. Record how you used your strengths this week.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="panel">
+              <h3>New reflection</h3>
+              <form id="reflectionForm" onsubmit="App.saveReflection(event)" novalidate>
+                <label class="field">
+                  <span>Which strength did you use most this week?</span>
+                  <select id="reflectionStrength" required></select>
+                </label>
+                <label class="field">
+                  <span>How did you use it? (study/work/life)</span>
+                  <textarea id="reflectionUsed" rows="3" placeholder="Example: I used curiosity to explore a new topic for my project..." required></textarea>
+                </label>
+                <label class="field">
+                  <span>What went well?</span>
+                  <textarea id="reflectionWin" rows="3" placeholder="A small win or positive moment..." required></textarea>
+                </label>
+                <label class="field">
+                  <span>What will you try next week?</span>
+                  <textarea id="reflectionNext" rows="3" placeholder="One action you'll take next week..." required></textarea>
+                </label>
+                <label class="field">
+                  <span>How do you feel this week? (1 = low, 5 = great)</span>
+                  <div class="mood-row" id="moodRow">
+                    <button type="button" class="mood-btn" data-mood="1" onclick="App.selectMood(1)">1</button>
+                    <button type="button" class="mood-btn" data-mood="2" onclick="App.selectMood(2)">2</button>
+                    <button type="button" class="mood-btn" data-mood="3" onclick="App.selectMood(3)">3</button>
+                    <button type="button" class="mood-btn" data-mood="4" onclick="App.selectMood(4)">4</button>
+                    <button type="button" class="mood-btn" data-mood="5" onclick="App.selectMood(5)">5</button>
+                  </div>
+                  <input type="hidden" id="reflectionMood" value="" />
+                </label>
+                <div id="reflectionError" class="form-error" role="alert"></div>
+                <button type="submit" class="btn btn-primary">Save reflection</button>
+              </form>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h3>Your reflection history</h3></div>
+              <div id="reflectionList" class="reflection-list">
+                <div class="empty-state small"><p>No reflections yet. Your weekly reflections will appear here.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ==================== PROFILE ==================== -->
+        <section class="page" id="page-profile">
+          <div class="page-header">
+            <div>
+              <p class="eyebrow">Profile Management</p>
+              <h2 class="page-title">Your profile</h2>
+              <p class="muted">Manage your account details and preferences.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Profile details</h3>
+              <div class="profile-avatar-row">
+                <div class="avatar avatar-lg" id="profileAvatar">U</div>
+                <div>
+                  <div class="profile-name" id="profileNameDisplay">User</div>
+                  <div class="muted" id="profileEmailDisplay">user@example.com</div>
+                </div>
+              </div>
+              <form id="profileForm" onsubmit="App.saveProfile(event)" novalidate>
+                <label class="field">
+                  <span>Full name</span>
+                  <input type="text" id="profileName" required />
+                </label>
+                <label class="field">
+                  <span>Email address</span>
+                  <input type="email" id="profileEmail" required />
+                </label>
+                <label class="field">
+                  <span>Daily activity goal (1–10)</span>
+                  <input type="number" id="profileGoal" min="1" max="10" value="3" />
+                </label>
+                <label class="field">
+                  <span>About me / focus (optional)</span>
+                  <textarea id="profileBio" rows="3" placeholder="What would you like to improve?"></textarea>
+                </label>
+                <div id="profileError" class="form-error" role="alert"></div>
+                <div id="profileSuccess" class="form-success" role="status"></div>
+                <button type="submit" class="btn btn-primary">Save changes</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Account & data</h3>
+              <div class="settings-list">
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-title">Saved data</div>
+                    <div class="muted small">Your profile, quiz results, activities and reflections are saved in this browser.</div>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-title">Export my data</div>
+                    <div class="muted small">Download a JSON backup of your StrengthSpotter data.</div>
+                  </div>
+                  <button class="btn btn-small btn-secondary" onclick="App.exportData()">Export</button>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-title">Log out</div>
+                    <div class="muted small">Sign out of your account on this device.</div>
+                  </div>
+                  <button class="btn btn-small btn-ghost" onclick="App.logout()">Log out</button>
+                </div>
+                <div class="setting-row danger">
+                  <div>
+                    <div class="setting-title">Delete local account</div>
+                    <div class="muted small">Permanently removes this account and its data from this browser.</div>
+                  </div>
+                  <button class="btn btn-small btn-danger" onclick="App.deleteAccount()">Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== ABOUT ==================== -->
+        <section class="page" id="page-about">
+          <div class="page-header">
+            <div>
+              <p class="eyebrow">About StrengthSpotter</p>
+              <h2 class="page-title">Built on positive psychology</h2>
+              <p class="muted">StrengthSpotter helps people focus on what's strong, not just what's wrong.</p>
+            </div>
+          </div>
+          <div class="about-hero panel">
+            <div>
+              <h3>What is StrengthSpotter?</h3>
+              <p>StrengthSpotter is a character-strengths web application inspired by positive psychology. Instead of only fixing weaknesses, it helps you notice, name, and use your natural strengths in everyday life.</p>
+              <p>By taking a short interactive assessment, you discover your Top 5 character strengths. Then you can apply them through daily study and work activities, motivational prompts, and weekly reflections.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" onclick="App.handleGetStarted()">Discover my strengths</button>
+              </div>
+            </div>
+            <div class="about-pillars">
+              <div class="pillar"><div class="pillar-icon">✦</div><div><strong>Discover</strong><p>Identify your signature strengths.</p></div></div>
+              <div class="pillar"><div class="pillar-icon">☀</div><div><strong>Apply</strong><p>Use strengths in study and work.</p></div></div>
+              <div class="pillar"><div class="pillar-icon">↗</div><div><strong>Grow</strong><p>Track progress and reflect weekly.</p></div></div>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="feature-card"><div class="feature-icon purple">24</div><h4>Character strengths</h4><p>A complete library of strengths across Wisdom, Courage, Humanity, Justice, Temperance, and Transcendence.</p></div>
+            <div class="feature-card"><div class="feature-icon blue">5</div><h4>Top strengths focus</h4><p>Your Top 5 strengths help you understand where you naturally thrive and how to use them intentionally.</p></div>
+            <div class="feature-card"><div class="feature-icon purple">∞</div><h4>Daily practice</h4><p>Small daily actions and reflections turn strengths into real confidence and wellbeing.</p></div>
+          </div>
+        </section>
+
+        <!-- ==================== CONTACT / FEEDBACK ==================== -->
+        <section class="page" id="page-contact">
+          <div class="page-header">
+            <div>
+              <p class="eyebrow">Contact & Feedback</p>
+              <h2 class="page-title">We'd love to hear from you</h2>
+              <p class="muted">Send feedback, questions, or suggestions to improve StrengthSpotter.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Send a message</h3>
+              <form id="contactForm" onsubmit="App.submitContact(event)" novalidate>
+                <label class="field"><span>Your name</span><input type="text" id="contactName" placeholder="Your name" required /></label>
+                <label class="field"><span>Email address</span><input type="email" id="contactEmail" placeholder="you@example.com" required /></label>
+                <label class="field"><span>Subject</span>
+                  <select id="contactSubject">
+                    <option value="Feedback">Feedback</option>
+                    <option value="Question">Question</option>
+                    <option value="Bug report">Bug report</option>
+                    <option value="Suggestion">Suggestion</option>
+                  </select>
+                </label>
+                <label class="field"><span>Message</span><textarea id="contactMessage" rows="5" placeholder="Write your message..." required></textarea></label>
+                <div id="contactError" class="form-error" role="alert"></div>
+                <div id="contactSuccess" class="form-success" role="status"></div>
+                <button type="submit" class="btn btn-primary">Send message</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Other ways to connect</h3>
+              <div class="contact-cards">
+                <div class="contact-card"><div class="contact-card-icon">✉</div><div><strong>Email</strong><p class="muted">support@strengthspotter.app</p></div></div>
+                <div class="contact-card"><div class="contact-card-icon">⌁</div><div><strong>Community</strong><p class="muted">Share your strengths journey and inspire others.</p></div></div>
+                <div class="contact-card"><div class="contact-card-icon">♡</div><div><strong>Feedback matters</strong><p class="muted">Your ideas help make StrengthSpotter better for everyone.</p></div></div>
+              </div>
+              <div class="tip-box soft">
+                <strong>Demo note:</strong>
+                <p>Messages are saved locally on this device for this demo app (no server required).</p>
+              </div>
+              <div id="savedMessages" class="saved-messages"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== HELP ==================== -->
+        <section class="page" id="page-help">
+          <div class="page-header">
+            <div>
+              <p class="eyebrow">Help & Instructions</p>
+              <h2 class="page-title">How to use StrengthSpotter</h2>
+              <p class="muted">Quick answers and steps to get the most out of the app.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Getting started</h3>
+              <ol class="help-steps">
+                <li><strong>Create an account</strong> — register with your name, email, and password.</li>
+                <li><strong>Take the quiz</strong> — answer 20 multiple-choice questions honestly.</li>
+                <li><strong>View your Top 5</strong> — see your strongest character strengths and descriptions.</li>
+                <li><strong>Do daily activities</strong> — complete study/work actions based on your strengths.</li>
+                <li><strong>Reflect weekly</strong> — record how you used strengths and track progress.</li>
+              </ol>
+            </div>
+            <div class="panel">
+              <h3>Frequently asked questions</h3>
+              <div class="faq-list">
+                <details class="faq"><summary>Is this a medical or diagnostic test?</summary><p>No. StrengthSpotter is a positive-psychology self-reflection tool for personal growth and wellbeing. It is not a clinical diagnosis.</p></details>
+                <details class="faq"><summary>Where is my data saved?</summary><p>Your account, quiz results, activities, and reflections are saved in your browser's localStorage on this device. They stay available after you close and reopen the app in the same browser.</p></details>
+                <details class="faq"><summary>Can I retake the quiz?</summary><p>Yes. Open the Quiz page and click "Restart quiz". Your new result is saved to your history.</p></details>
+                <details class="faq"><summary>What if I forget my password?</summary><p>This demo stores accounts locally on your device. If you forget your password, you can create a new account. You can also export your data from Profile before deleting an account.</p></details>
+                <details class="faq"><summary>Do I need internet?</summary><p>After the page loads, the app works in your browser. An internet connection is only needed initially to load the font.</p></details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="footer">
+        <div>© <span id="footerYear"></span> StrengthSpotter — Positive Psychology & Mental Well-being</div>
+        <div class="footer-links">
+          <button class="link-btn" onclick="App.navigate('about')">About</button>
+          <button class="link-btn" onclick="App.navigate('help')">Help</button>
+          <button class="link-btn" onclick="App.navigate('contact')">Contact</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast / Modal -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" onclick="App.closeModal()"></div>
+    <div class="modal-card">
+      <h3 id="modalTitle">Confirm</h3>
+      <p id="modalMessage"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modalCancel" onclick="App.closeModal()">Cancel</button>
+        <button class="btn btn-primary" id="modalConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
