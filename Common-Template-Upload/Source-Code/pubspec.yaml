@@ -1,0 +1,27 @@
+name: strengthspotter
+description: A character strengths companion for mental well-being and positive psychology.
+publish_to: 'none'
+version: 1.1.0+2
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  shared_preferences: 2.3.2
+  crypto: ^3.0.3
+  material_ui: ^1.14.0
+
+dependency_overrides:
+  # 2.4.x is pure Kotlin; 2.5.x pulls in the native jni/NDK toolchain.
+  shared_preferences_android: 2.4.28
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
